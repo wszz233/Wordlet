@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简词本 Ideas · 原生离线生词本</title>
+  <meta name="description" content="简词本（Ideas）是一款面向 iPhone、iPad 与 Mac 的原生离线查词与生词本应用，支持 iCloud 三端同步与隐私零追踪。">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --secondary: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --secondary: #98989d;
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #0a84ff;
+        --accent-soft: rgba(10, 132, 255, 0.16);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      margin: 0 auto 24px;
+      max-width: 560px;
+      color: var(--secondary);
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+    }
+
+    .feature h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .feature p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--secondary);
+    }
+
+    footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px 44px;
+      color: var(--secondary);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 28px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">简词本 · Ideas</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="active" href="index.html">概览</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="support.html">技术支持</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">iPhone · iPad · Mac 原生体验</span>
+      <h1>简词本 Ideas</h1>
+      <p>极速离线查词、系统词典联动与轻量化生词管理。无账号、无广告、零追踪，生词与例句通过 iCloud 在三端间静默同步。</p>
+      <div class="actions">
+        <a class="btn-primary" href="privacy.html">查看隐私政策</a>
+        <a class="btn-secondary" href="support.html">常见问题与支持</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="核心特性">
+      <div class="feature">
+        <h2>极速离线查词</h2>
+        <p>内置开源 ECDICT 离线词库，支持句子分词点选、词形还原与音标释义自动补全，断网也能流畅查词。</p>
+      </div>
+      <div class="feature">
+        <h2>Apple 系统词典联动</h2>
+        <p>一键调用系统内置牛津、朗文等权威词典与原句翻译能力，兼顾查词效率与释义准确度。</p>
+      </div>
+      <div class="feature">
+        <h2>iCloud 三端同步</h2>
+        <p>基于 Apple CloudKit 私有数据库，在 iPhone、iPad 与 Mac 间自动同步生词、笔记、例句与掌握状态。</p>
+      </div>
+      <div class="feature">
+        <h2>隐私优先设计</h2>
+        <p>不设自建服务器、不接入任何第三方统计或广告 SDK，数据完全归属你个人的设备与 iCloud 账户。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 简词本 Ideas</span>
+    <div class="footer-links">
+      <a href="privacy.html">隐私政策</a>
+      <a href="support.html">技术支持</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple 标准使用条款</a>
+    </div>
+  </footer>
+</body>
+</html>

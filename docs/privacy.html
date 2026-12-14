@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 · 简词本 Ideas</title>
+  <meta name="description" content="简词本（Ideas）隐私政策与数据处理说明（简体中文 / English）。">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --secondary: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.1);
+      --pill-bg: rgba(0, 0, 0, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --secondary: #98989d;
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #0a84ff;
+        --accent-soft: rgba(10, 132, 255, 0.16);
+        --pill-bg: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0 0 16px;
+      color: var(--secondary);
+      font-size: 14px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pill:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 21px;
+      letter-spacing: -0.01em;
+    }
+
+    .card h3 {
+      margin: 22px 0 8px;
+      font-size: 16px;
+    }
+
+    .card p, .card li {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .card li + li {
+      margin-top: 6px;
+    }
+
+    .highlight {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px 44px;
+      color: var(--secondary);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 540px) {
+      .hero h1 {
+        font-size: 26px;
+      }
+      .card {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">简词本 · Ideas</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">概览</a>
+        <a class="active" href="privacy.html">隐私政策</a>
+        <a href="support.html">技术支持</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>隐私政策 / Privacy Policy</h1>
+      <p class="meta">适用于「简词本」（Ideas）iPhone、iPad 与 Mac 客户端 · 更新日期：2026 年 12 月 14 日</p>
+      <div class="lang-switch">
+        <a class="pill" href="#zh">简体中文</a>
+        <a class="pill" href="#en">English</a>
+      </div>
+    </section>
+
+    <article id="zh" class="card" lang="zh-Hans">
+      <h2>简体中文</h2>
+      <div class="highlight">
+        <strong>核心原则：</strong>简词本不设自建账号或服务器，不收集、不追踪、不出售你的任何个人数据。你的生词、笔记与例句仅保存在本地设备以及你个人的 Apple iCloud 私有数据库中。
+      </div>
+
+      <h3>1. 无自建服务器与零数据收集</h3>
+      <p>「简词本」（以下简称“本应用”）无需注册或登录账号即可使用。开发者不运营任何后台服务器来存储你的词库或个人资料，也不会收集你的姓名、邮箱、精确位置、使用行为日志、崩溃分析或任何设备广告标识符（IDFA）。</p>
+
+      <h3>2. 本地存储与 Apple iCloud 同步</h3>
+      <ul>
+        <li><strong>本地数据：</strong>你添加的生词、释义、笔记、例句及学习状态均通过 Apple SwiftData 保存在你的设备本地沙盒中。</li>
+        <li><strong>iCloud 私有同步：</strong>当你登录同一 Apple ID 并开启 iCloud 时，本应用通过 Apple CloudKit 私有数据库（Private Database）在你的 iPhone、iPad 与 Mac 之间自动同步数据。该数据库归属于你的个人 iCloud 账户，开发者无法访问、查看或导出其中的任何内容。</li>
+        <li><strong>扩展与小组件：</strong>划词扩展（Action Extension）与桌面小组件（Widget）仅通过本地 App Group 共享容器与主应用交换词条摘要，不涉及网络传输。</li>
+      </ul>
+
+      <h3>3. 离线词典与系统原生能力</h3>
+      <ul>
+        <li><strong>内置离线词库：</strong>本应用内置基于开源项目 <code>skywind3000/ECDICT</code>（MIT License）的本地词库，所有查词与释义匹配均在设备本地离线完成。</li>
+        <li><strong>系统原生框架：</strong>系统词典、原句翻译、离线语音朗读以及端侧 AI 语境解析均调用 Apple 系统原生框架在设备端完成处理，不接入任何第三方统计、广告或分析 SDK。</li>
+      </ul>
+
+      <h3>4. 应用内购买与交易</h3>
+      <p>「简词本 Pro」一次性买断内购（支持 Apple 家人共享）完全通过 Apple App Store 支付体系完成验证与管理。本应用不收集、处理或存储你的任何银行卡或支付账户信息。相关购买条款亦适用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple 标准最终用户许可协议（EULA）</a>。</p>
+
+      <h3>5. 你的数据控制权</h3>
+      <ul>
+        <li><strong>随时删除：</strong>你可以在应用内随时删除单条或多条生词记录。</li>
+        <li><strong>备份与迁移：</strong>Pro 用户可随时导出完整 JSON 备份文件自行保存；导出文件完全由你本人掌控。</li>
+        <li><strong>清除云端数据：</strong>你可随时在设备的「系统设置 → Apple ID → iCloud」中关闭简词本同步或管理/清除 iCloud 存储数据。</li>
+      </ul>
+
+      <h3>6. 政策更新与联系方式</h3>
+      <p>如本隐私政策发生重大变更，我们会在本页面及应用内同步更新生效日期。如果你对隐私保护有任何疑问，欢迎通过邮件联系：<a href="mailto:1956518184a@gmail.com">1956518184a@gmail.com</a>。</p>
+    </article>
+
+    <article id="en" class="card" lang="en">
+      <h2>English</h2>
+      <p class="meta">Effective Date: December 14, 2026</p>
+      <div class="highlight">
+        <strong>Summary:</strong> Ideas (简词本) does not require an account, operates no developer servers, and collects zero personal data or analytics. Your vocabulary, notes, and examples stay on your device and in your personal Apple iCloud Private Database.
+      </div>
+
+      <h3>1. No Accounts &amp; Zero Data Collection</h3>
+      <p>Ideas works without registration or login. We do not collect, store, track, or sell your personal information, usage analytics, device identifiers, or advertising IDs (IDFA). The app contains no third-party analytics, advertising, or tracking SDKs.</p>
+
+      <h3>2. Local Storage &amp; Apple iCloud Sync</h3>
+      <ul>
+        <li><strong>On-Device Storage:</strong> Your saved words, definitions, notes, and example sentences are stored locally in your device's app sandbox using Apple SwiftData.</li>
+        <li><strong>iCloud Private Database:</strong> When iCloud is enabled on your Apple ID, Ideas syncs your vocabulary across iPhone, iPad, and Mac using Apple's CloudKit Private Database. Your data is encrypted and managed by Apple under your personal iCloud account; the developer has no access to it.</li>
+        <li><strong>Extensions &amp; Widgets:</strong> The Action Extension and Home Screen Widgets share necessary snapshots strictly through a local App Group container on your device.</li>
+      </ul>
+
+      <h3>3. Offline Dictionary &amp; Native Apple Frameworks</h3>
+      <ul>
+        <li><strong>Built-in Offline Dictionary:</strong> Ideas bundles an offline dictionary derived from <code>skywind3000/ECDICT</code> (MIT License). Word lookups run locally on your device.</li>
+        <li><strong>System Capabilities:</strong> System Dictionary lookup, sentence translation, offline text-to-speech, and on-device contextual analysis are powered by Apple's native system frameworks and processed locally without sending your vocabulary to third-party servers.</li>
+      </ul>
+
+      <h3>4. In-App Purchases</h3>
+      <p>The optional "Ideas Pro" lifetime unlock (with Family Sharing support) is processed exclusively by Apple through the App Store. We do not collect or store any payment or billing details. Purchases are subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Standard End User License Agreement (EULA)</a>.</p>
+
+      <h3>5. Your Rights &amp; Data Control</h3>
+      <ul>
+        <li>You can edit or delete any word or example directly inside the app at any time.</li>
+        <li>You can export your vocabulary data (Pro) as a local JSON backup under your sole control.</li>
+        <li>You can disable or remove iCloud sync data at any time via Apple System Settings &rarr; Apple ID &rarr; iCloud.</li>
+      </ul>
+
+      <h3>6. Contact</h3>
+      <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:1956518184a@gmail.com">1956518184a@gmail.com</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 简词本 Ideas</span>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="support.html">技术支持</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple 标准使用条款</a>
+    </div>
+  </footer>
+</body>
+</html>
